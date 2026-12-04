@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F75BC">
+<title>Rijekom neretvanskih riječi · zavičajne igre</title>
+<meta name="description" content="Odaberi zavičajnu igru: križaljka sa standardnim značenjima ili osmosmjerka s neretvanskim riječima.">
+<style>
+:root{
+  --navy:#062a4a;--blue:#0F75BC;--blue-deep:#0c4c8f;--aqua:#63d3da;
+  --paper:#f6efe1;--card:#fffdf8;--ink:#12304a;--muted:#556a77;--line:#e4dac6;
+  --serif:'Montserrat','Segoe UI',system-ui,sans-serif;
+  --sans:'Raleway',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-badge{background:#fffdf8;border:1px solid var(--line);border-radius:13px;padding:5px 9px;box-shadow:0 8px 18px -14px rgba(18,48,74,.4)}
+.brand-badge img{height:32px}
+.brand strong{display:block;font-family:var(--serif);font-weight:700;font-size:1.1rem;line-height:1.15}
+.brand small{display:block;font-size:.6rem;letter-spacing:.19em;text-transform:uppercase;color:var(--blue);font-weight:700;margin-top:3px}
+.hero{
+  position:relative;overflow:hidden;color:#f4fbff;padding:58px 0 96px;
+  background:
+    radial-gradient(800px 460px at 88% -12%,rgba(112,205,221,.34),transparent 62%),
+    radial-gradient(700px 420px at 2% 8%,rgba(255,255,255,.12),transparent 58%),
+    linear-gradient(135deg,#0f75bc 0%,#0d63a6 48%,#083f6e 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='420' viewBox='0 0 1200 420'%3E%3Cg fill='none' stroke='%237fd6dd' stroke-opacity='.14' stroke-width='1.1'%3E%3Cpath d='M-50 120c130-80 230 40 360-20s230-120 380-40 240 90 380 10 210-30 310 20'/%3E%3Cpath d='M-50 160c130-80 230 40 360-20s230-120 380-40 240 90 380 10 210-30 310 20'/%3E%3Cpath d='M-50 200c130-80 230 40 360-20s230-120 380-40 240 90 380 10 210-30 310 20'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:cover;background-position:center;
+}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:.68rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#e3fbff}
+.eyebrow::before{content:"";width:26px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--aqua),transparent)}
+h1{max-width:20ch;margin:0 0 16px;font-family:var(--serif);font-weight:800;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.02em}
+h1 span{color:#9be7ea}
+.lede{max-width:58ch;margin:0;color:#eafaff;font-size:1rem;line-height:1.7}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:-56px 0 0;position:relative;z-index:3}
+.card{
+  display:flex;flex-direction:column;gap:10px;padding:26px;border-radius:24px;background:var(--card);
+  border:1px solid rgba(228,218,198,.9);box-shadow:0 30px 60px -34px rgba(6,42,74,.45);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 36px 64px -30px rgba(6,42,74,.5);border-color:#c9dfe3}
+.card-top{display:flex;align-items:center;gap:12px}
+.card-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(150deg,#e8f6f7,#d7edf0);color:var(--blue-deep);flex:0 0 auto}
+.card-ico svg{width:24px;height:24px}
+.card-kicker{font-size:.6rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
+.card h2{margin:2px 0 0;font-family:var(--serif);font-weight:700;font-size:1.35rem;line-height:1.2}
+.card p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.6}
+.card-go{display:inline-flex;align-items:center;gap:7px;margin-top:6px;font-weight:800;font-size:.82rem;color:var(--blue-deep)}
+.card--osmo .card-ico{background:linear-gradient(150deg,#e6f4ee,#d8ede4);color:#177d6c}
+.card--osmo .card-kicker{color:#177d6c}
+.card--osmo .card-go{color:#177d6c}
+footer{margin-top:64px;background:var(--navy);color:#b9d3e2}
+.footer-in{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;padding:28px 0}
+.footer-brand{display:flex;align-items:center;gap:12px}
+.footer-brand img{height:40px;background:#fffdf8;border-radius:10px;padding:4px 7px}
+.footer-brand strong{display:block;font-family:var(--serif);font-size:1rem;color:#eaf7ff;line-height:1.2}
+.footer-brand small{display:block;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:#7fb4c9;font-weight:800;margin-top:2px}
+.footer-in p{margin:0;font-size:.72rem;color:#93b4c7;max-width:48ch}
+.footer-in a{color:#9fc9d9}
+@media (max-width:760px){
+  .wrap{width:calc(100% - 28px)}
+  .brand strong{font-size:1rem}
+  .brand small{display:none}
+  .hero{padding:40px 0 84px}
+  .cards{grid-template-columns:1fr;margin-top:-48px;gap:14px}
+  .card{padding:20px;border-radius:20px}
+  footer{margin-top:44px}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="topbar">
+    <a class="brand" href="#" aria-label="Rijekom neretvanskih riječi — početna">
+      <span class="brand-badge"><img src="križaljka/rnr-logo.png" alt=""></span>
+      <span><strong>Rijekom neretvanskih riječi</strong><small>zavičajne igre</small></span>
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Mali slikovni zavičajni rječnik neretvanskog kraja</p>
+    <h1>Odaberi igru.<br><span>Sačuvaj riječ.</span></h1>
+    <p class="lede">Dvije igre nastale prema popisu od 201 neretvanske riječi. Križaljka provjerava značenja, a osmosmjerka traži zavičajne riječi skrivene u mreži.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="cards" aria-label="Igre">
+    <a class="card" href="križaljka/">
+      <span class="card-top">
+        <span class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>
+        </span>
+        <span>
+          <span class="card-kicker">Križaljka</span>
+          <h2>Upiši standardno značenje</h2>
+        </span>
+      </span>
+      <p>Deset zavičajnih riječi s akcentima. Pročitaj neretvansku riječ i upiši kako se kaže standardno.</p>
+      <span class="card-go">Otvori križaljku <span aria-hidden="true">→</span></span>
+    </a>
+
+    <a class="card card--osmo" href="osmosmjerka/">
+      <span class="card-top">
+        <span class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/><path d="M8 9h6"/><path d="M8 12h4"/></svg>
+        </span>
+        <span>
+          <span class="card-kicker">Osmosmjerka</span>
+          <h2>Pronađi riječ u mreži</h2>
+        </span>
+      </span>
+      <p>Deset neretvanskih riječi skriveno je u mreži. Traži ih bez akcenata — kad ih pronađeš, akcenti se vraćaju.</p>
+      <span class="card-go">Otvori osmosmjerku <span aria-hidden="true">→</span></span>
+    </a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-in">
+      <div class="footer-brand">
+        <img src="križaljka/rnr-logo.png" alt="">
+        <div><strong>Rijekom neretvanskih riječi</strong><small>zavičajne igre</small></div>
+      </div>
+      <p>Igre su nastale prema rukopisu „Mali slikovni zavičajni rječnik neretvanskog kraja“ i popisu od 201 zavičajne riječi. Namijenjene su učenju i čuvanju neretvanskoga govora.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
