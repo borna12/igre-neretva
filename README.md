@@ -2,6 +2,10 @@
 
 Mapa sadrži dvije samostalne igre izrađene prema rukopisu **„Mali slikovni zavičajni rječnik neretvanskog kraja“** i popisu od 201 zavičajne riječi.
 
+## Online
+
+Igre su dostupne na <https://borna12.github.io/igre-neretva/>.
+
 ## Sadržaj
 
 - `index.html` — početni izbornik s poveznicama na obje igre.
